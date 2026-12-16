@@ -1,5 +1,5 @@
-import { type Card, listCardsColor } from '../types.js'
-import { pickRandom } from './pickRandom.js'
+import { type Card, listCardsColor } from '../types.ts'
+import { pickRandom } from './pickRandom.ts'
 
 export const createCard = (): Card => {
   return {

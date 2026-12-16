@@ -2,16 +2,19 @@
   "name": "backend",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "node --watch index.ts",
+    "start": "node index.ts",
+    "typecheck": "tsc"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "fastify": "^5.12.10"
+    "better-sqlite3": "^13.2.0",
+    "fastify": "^5.12.10",
+    "typeorm": "^1.1.4"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

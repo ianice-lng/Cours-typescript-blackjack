@@ -9,7 +9,6 @@ export default defineConfig({
   },
   plugins: [react()],
   server: {
-    // /api/games -> http://localhost:8080/games : pas de souci de CORS
     proxy: {
       '/api': {
         target: 'http://localhost:8080',

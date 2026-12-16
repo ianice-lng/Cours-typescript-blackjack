@@ -8,7 +8,6 @@ import { httpError } from '../utils/index.ts'
 type GameParams = { gameId: number }
 type UserParams = { gameId: number, userId: number }
 
-// Fastify convertit et vérifie les paramètres d'URL grâce à ces schémas
 const gameParamsSchema = {
   type: 'object',
   properties: {
@@ -36,7 +35,6 @@ const loadGame = async (gameId: number): Promise<game> => {
 
 export const gameRoutes = async (server: FastifyInstance) => {
 
-  // nouvelle partie
   server.post('/games', async (request, reply) => {
     const newGame = await setupGame()
     reply.code(201)
@@ -47,7 +45,6 @@ export const gameRoutes = async (server: FastifyInstance) => {
     return loadGame(request.params.gameId)
   })
 
-  // le joueur tire une carte
   server.post<{ Params: UserParams }>('/games/:gameId/users/:userId/hit', { schema: { params: userParamsSchema } }, async (request) => {
     const game = await loadGame(request.params.gameId)
     const card = playUserGame(game, request.params.userId)
@@ -55,7 +52,6 @@ export const gameRoutes = async (server: FastifyInstance) => {
     return { card, game }
   })
 
-  // le joueur s'arrête
   server.post<{ Params: UserParams }>('/games/:gameId/users/:userId/stand', { schema: { params: userParamsSchema } }, async (request) => {
     const game = await loadGame(request.params.gameId)
     standUserGame(game, request.params.userId)

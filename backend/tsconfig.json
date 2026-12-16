@@ -15,7 +15,6 @@
     // "types": ["node"],
     // and npm install -D @types/node
 
-    // Node lance directement les .ts : tsc sert seulement à vérifier les types
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true,

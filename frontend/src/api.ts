@@ -1,8 +1,14 @@
-// import type : effacé à la compilation, donc le front ne charge jamais le code du backend.
-// Les types restent définis à un seul endroit : backend/types.ts
 import type { Card, game } from '../../backend/types.ts'
 
 const SERVER_DOWN = 'Le serveur ne répond pas. Lance le backend avec npm run dev dans le dossier backend.'
+
+const parseJson = (text: string): unknown => {
+  try {
+    return JSON.parse(text)
+  } catch {
+    return null
+  }
+}
 
 const request = async <T>(path: string, method: 'GET' | 'POST' = 'GET'): Promise<T> => {
   let response: Response
@@ -12,13 +18,7 @@ const request = async <T>(path: string, method: 'GET' | 'POST' = 'GET'): Promise
     throw new Error(SERVER_DOWN)
   }
 
-  const text = await response.text()
-  let data: unknown = null
-  try {
-    data = JSON.parse(text)
-  } catch {
-    // réponse vide ou pas du JSON : en général le proxy n'arrive pas à joindre le backend
-  }
+  const data = parseJson(await response.text())
 
   if(!response.ok) {
     if(typeof data === 'object' && data !== null && 'message' in data && typeof data.message === 'string') {

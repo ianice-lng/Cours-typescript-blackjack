@@ -24,7 +24,6 @@ const explain = (player: User, bot: User): string => {
 type ResultProps = {
   player: User
   bot: User
-  // on attend que les cartes du bot soient posées avant d'afficher le résultat
   delay: number
 }
 

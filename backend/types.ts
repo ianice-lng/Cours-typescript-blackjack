@@ -1,7 +1,6 @@
 export const listCardsColor = ['Hearts', 'Diamonds', 'Clubs', 'Spades'] as const satisfies readonly string[]
 export type ListCardsColor = typeof listCardsColor[number]
 
-// value : 1 = As, 2 à 10, 11 = Valet, 12 = Dame, 13 = Roi
 export type Card = {
   value: number
   color: ListCardsColor

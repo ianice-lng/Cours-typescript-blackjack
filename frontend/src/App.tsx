@@ -5,7 +5,6 @@ import { Hand } from './components/Hand.tsx'
 import { Result } from './components/Result.tsx'
 import './App.css'
 
-// timing de la distribution (en ms)
 const BOT_DELAY = 280
 const BOT_STEP = 220
 const PLAYER_STEP = 140
@@ -18,7 +17,6 @@ const App = () => {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  // toutes les actions passent par ici : chargement, erreur, mise à jour de la partie
   const run = async (action: () => Promise<game>) => {
     setBusy(true)
     setError(null)
@@ -68,7 +66,6 @@ const App = () => {
       </header>
 
       <div className="table">
-        {/* key = id de la partie : une nouvelle partie recrée les mains, donc les cartes sont redistribuées */}
         <Hand key={`bot-${game.id}`} user={bot} label="Bot" side="top" delayFor={botDelay} />
 
         <div className="middle">

@@ -15,7 +15,6 @@ const findUser = (game: game, userId: number): User => {
   return user
 }
 
-// "hit" : le joueur tire une carte
 export const playUserGame = (game: game, userId: number): Card => {
 
   const user = findUser(game, userId)
@@ -31,7 +30,6 @@ export const playUserGame = (game: game, userId: number): Card => {
   return newCard
 }
 
-// "stand" : le joueur s'arrête
 export const standUserGame = (game: game, userId: number): void => {
 
   const user = findUser(game, userId)
@@ -40,7 +38,6 @@ export const standUserGame = (game: game, userId: number): void => {
   finishGameIfReady(game)
 }
 
-// le bot tire tant qu'il a moins de 17
 export const playBotGame = (game: game): void => {
 
   while(game.Bot.score < 17) {
@@ -65,7 +62,6 @@ const computeResults = (game: game): void => {
   }
 }
 
-// quand tous les joueurs ont fini : le bot joue puis on calcule les résultats
 export const finishGameIfReady = (game: game): void => {
 
   const allFinished = game.Users.every((user) => user.state === 'finished')
@@ -73,7 +69,6 @@ export const finishGameIfReady = (game: game): void => {
     return
   }
 
-  // si tout le monde a dépassé 21, le bot n'a pas besoin de tirer
   const allBusted = game.Users.every((user) => user.score > 21)
   if(!allBusted) {
     playBotGame(game)

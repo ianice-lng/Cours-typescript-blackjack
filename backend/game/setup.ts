@@ -5,7 +5,6 @@ import { finishGameIfReady } from './play.ts'
 
 export const setupGame = async (): Promise<game> => {
 
-  // pas d'id : c'est SQLite qui le génère au save
   const newGame: Omit<game, 'id'> = {
     state: 'inProgress',
     Users: [{
@@ -31,7 +30,6 @@ export const setupGame = async (): Promise<game> => {
       user.hand.push(createCard())
     }
     user.score = computeScore(user.hand)
-    // blackjack direct : le joueur n'a plus rien à faire
     if(user.score === 21) {
       user.state = 'finished'
     }

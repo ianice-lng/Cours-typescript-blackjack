@@ -1,6 +1,5 @@
 import { type Card } from '../types.ts'
 
-// Valet, Dame, Roi = 10 / As = 11, ou 1 si on dépasse 21
 export const computeScore = (hand: Card[]): number => {
   let score = 0
   let aces = 0

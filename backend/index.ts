@@ -10,7 +10,6 @@ server.get('/ping', async (request, reply): Promise<string> => {
 
 server.register(gameRoutes)
 
-// on se connecte à SQLite avant d'accepter des requêtes
 await dataSource.initialize()
 
 server.listen({ port: 8080 }, (err, address) => {

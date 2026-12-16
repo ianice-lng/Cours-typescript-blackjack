@@ -5,7 +5,6 @@ type HandProps = {
   user: User
   label: string
   side: 'top' | 'bottom'
-  // délai d'apparition de chaque carte, pour les distribuer une par une
   delayFor: (index: number) => number
 }
 

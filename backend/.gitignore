@@ -1,7 +1,5 @@
-# Dépendances
 node_modules/
 
-# Fichiers générés par tsc
 dist/
 *.js
 *.js.map
@@ -9,22 +7,18 @@ dist/
 *.d.ts.map
 *.tsbuildinfo
 
-# Variables d'environnement
 .env
 .env.*
 !.env.example
 
-# Logs
 logs/
 *.log
 npm-debug.log*
 
-# Éditeurs / système
 .vscode/*
 !.vscode/extensions.json
 .idea/
 .DS_Store
 
-# Base SQLite locale
 *.db
 *.db-journal

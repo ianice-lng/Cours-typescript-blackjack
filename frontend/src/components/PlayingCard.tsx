@@ -1,7 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { Card, ListCardsColor } from '../../../backend/types.ts'
 
-// Record<ListCardsColor, string> : TypeScript exige les 4 couleurs, ni plus ni moins
 const suitSymbols: Record<ListCardsColor, string> = {
   Hearts: '♥',
   Diamonds: '♦',

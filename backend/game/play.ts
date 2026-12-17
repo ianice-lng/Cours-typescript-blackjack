@@ -16,7 +16,19 @@ const findUser = (game: game, userId: number): User => {
   return user
 }
 
-export const playUserGame = (game: game, userId: number): Card => {
+/**
+ * Fait tirer une carte au joueur. Son tour s'arrête s'il atteint ou dépasse 21,
+ * et la partie se termine si tous les joueurs ont fini.
+ *
+ * Modifie `game` directement.
+ *
+ * @param game - Partie en cours.
+ * @param userId - Identifiant du joueur qui tire.
+ * @returns La carte tirée.
+ * @throws {@link GameRuleError} si la partie ou le tour du joueur est déjà terminé.
+ * @throws {@link NotFoundError} si le joueur n'existe pas dans la partie.
+ */
+export const playUserGame =(game: game, userId: number): Card => {
 
   const user = findUser(game, userId)
   const newCard = createCard()
@@ -31,7 +43,18 @@ export const playUserGame = (game: game, userId: number): Card => {
   return newCard
 }
 
-export const standUserGame = (game: game, userId: number): void => {
+/**
+ * Termine le tour du joueur sans tirer de carte, puis termine la partie
+ * si tous les joueurs ont fini.
+ *
+ * Modifie `game` directement.
+ *
+ * @param game - Partie en cours.
+ * @param userId - Identifiant du joueur qui reste.
+ * @throws {@link GameRuleError} si la partie ou le tour du joueur est déjà terminé.
+ * @throws {@link NotFoundError} si le joueur n'existe pas dans la partie.
+ */
+export const standUserGame =(game: game, userId: number): void => {
 
   const user = findUser(game, userId)
   user.state = 'finished'
@@ -39,7 +62,14 @@ export const standUserGame = (game: game, userId: number): void => {
   finishGameIfReady(game)
 }
 
-export const playBotGame = (game: Omit<game, 'id'>): void => {
+/**
+ * Fait jouer le bot : il tire tant que son score est inférieur à 17.
+ *
+ * Modifie `game` directement.
+ *
+ * @param game - Partie dont tous les joueurs ont fini leur tour.
+ */
+export const playBotGame =(game: Omit<game, 'id'>): void => {
 
   while(game.Bot.score < 17) {
     game.Bot.hand.push(createCard())
@@ -63,7 +93,16 @@ const computeResults = (game: Omit<game, 'id'>): void => {
   }
 }
 
-export const finishGameIfReady = (game: Omit<game, 'id'>): void => {
+/**
+ * Termine la partie si tous les joueurs ont fini leur tour : le bot joue,
+ * sauf si tous les joueurs ont dépassé 21, puis chaque joueur reçoit
+ * son résultat (`win`, `lose` ou `draw`). Ne fait rien sinon.
+ *
+ * Modifie `game` directement.
+ *
+ * @param game - Partie à vérifier.
+ */
+export const finishGameIfReady =(game: Omit<game, 'id'>): void => {
 
   const allFinished = game.Users.every((user) => user.state === 'finished')
   if(!allFinished) {

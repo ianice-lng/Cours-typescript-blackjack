@@ -2,7 +2,14 @@ import { type game } from '../types.ts'
 import { createCard, computeScore } from '../utils/index.ts'
 import { finishGameIfReady } from './play.ts'
 
-export const setupGame = (playerName: string): Omit<game, 'id'> => {
+/**
+ * Prépare une nouvelle partie : le joueur reçoit 2 cartes et le bot 1 carte.
+ * Si le joueur fait 21 dès la donne, la partie se termine tout de suite.
+ *
+ * @param playerName - Nom affiché du joueur.
+ * @returns La partie, sans `id` : la base de données l'attribue à l'insertion.
+ */
+export const setupGame =(playerName: string): Omit<game, 'id'> => {
 
   const newGame: Omit<game, 'id'> = {
     state: 'inProgress',

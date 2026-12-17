@@ -1,3 +1,4 @@
+import 'reflect-metadata'
 import fastify from 'fastify'
 import { dataSource } from './db/dataSource.ts'
 import { gameController } from './controllers/game.controller.ts'

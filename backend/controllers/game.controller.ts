@@ -1,37 +1,43 @@
 import { type FastifyInstance } from 'fastify'
 import * as gameService from '../services/game.service.ts'
-import { toCardDto, toGameDto } from '../mappers/game.mapper.ts'
-import {
-  type CreateGameDto,
-  type GameDto,
-  type GameParamsDto,
-  type HitResponseDto,
-  type PlayerParamsDto,
-  createGameSchema,
-  gameParamsSchema,
-  playerParamsSchema
-} from '../dto/game.dto.ts'
+import { toGamePresenter, toHitResponsePresenter } from '../presenters/game.presenter.ts'
+import { type GameDto, type HitResponseDto } from '../dto/game.dto.ts'
+import { CreateGameDto, GameParamsDto, PlayerParamsDto } from '../dto/game.request.ts'
+import { validateDto } from '../utils/validateDto.ts'
 
-export const gameController = async (server: FastifyInstance) => {
+/**
+ * Plugin Fastify qui déclare les routes d'une partie :
+ * - `POST /games` crée une partie ;
+ * - `GET /games/:gameId` renvoie une partie ;
+ * - `POST /games/:gameId/players/:playerId/hit` fait tirer une carte au joueur ;
+ * - `POST /games/:gameId/players/:playerId/stand` termine le tour du joueur.
+ *
+ * @param server - Instance Fastify sur laquelle les routes sont enregistrées.
+ */
+export const gameController =async (server: FastifyInstance) => {
 
-  server.post<{ Body: CreateGameDto | null }>('/games', { schema: { body: createGameSchema } }, async (request, reply): Promise<GameDto> => {
-    const game = await gameService.createGame(request.body ?? {})
+  server.post('/games', async (request, reply): Promise<GameDto> => {
+    const body = await validateDto(CreateGameDto, request.body ?? {})
+    const game = await gameService.createGame(body)
     reply.code(201)
-    return toGameDto(game)
+    return toGamePresenter(game)
   })
 
-  server.get<{ Params: GameParamsDto }>('/games/:gameId', { schema: { params: gameParamsSchema } }, async (request): Promise<GameDto> => {
-    const game = await gameService.getGame(request.params.gameId)
-    return toGameDto(game)
+  server.get('/games/:gameId', async (request): Promise<GameDto> => {
+    const params = await validateDto(GameParamsDto, request.params)
+    const game = await gameService.getGame(params.gameId)
+    return toGamePresenter(game)
   })
 
-  server.post<{ Params: PlayerParamsDto }>('/games/:gameId/players/:playerId/hit', { schema: { params: playerParamsSchema } }, async (request): Promise<HitResponseDto> => {
-    const { card, game } = await gameService.hit(request.params.gameId, request.params.playerId)
-    return { card: toCardDto(card), game: toGameDto(game) }
+  server.post('/games/:gameId/players/:playerId/hit', async (request): Promise<HitResponseDto> => {
+    const params = await validateDto(PlayerParamsDto, request.params)
+    const { card, game } = await gameService.hit(params.gameId, params.playerId)
+    return toHitResponsePresenter(card, game)
   })
 
-  server.post<{ Params: PlayerParamsDto }>('/games/:gameId/players/:playerId/stand', { schema: { params: playerParamsSchema } }, async (request): Promise<GameDto> => {
-    const game = await gameService.stand(request.params.gameId, request.params.playerId)
-    return toGameDto(game)
+  server.post('/games/:gameId/players/:playerId/stand', async (request): Promise<GameDto> => {
+    const params = await validateDto(PlayerParamsDto, request.params)
+    const game = await gameService.stand(params.gameId, params.playerId)
+    return toGamePresenter(game)
   })
 }

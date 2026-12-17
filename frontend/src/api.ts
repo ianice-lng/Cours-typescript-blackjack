@@ -10,7 +10,16 @@ const parseJson = (text: string): unknown => {
   }
 }
 
-const request = async <T>(path: string, method: 'GET' | 'POST' = 'GET'): Promise<T> => {
+/**
+ * Appelle le backend via le proxy `/api` de Vite et renvoie le JSON de la réponse.
+ *
+ * @param path - Chemin de la route, sans le préfixe `/api`.
+ * @param method - Méthode HTTP, `GET` par défaut.
+ * @returns Le corps de la réponse, typé en `T` sans vérification à l'exécution.
+ * @throws Error avec le message d'erreur du backend, ou un message
+ * indiquant que le serveur ne répond pas.
+ */
+const request =async <T>(path: string, method: 'GET' | 'POST' = 'GET'): Promise<T> => {
   let response: Response
   try {
     response = await fetch(`/api${path}`, { method })

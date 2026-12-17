@@ -4,8 +4,8 @@
   "description": "",
   "type": "module",
   "scripts": {
-    "dev": "node --watch index.ts",
-    "start": "node index.ts",
+    "dev": "tsx watch index.ts",
+    "start": "tsx index.ts",
     "typecheck": "tsc"
   },
   "keywords": [],
@@ -13,11 +13,15 @@
   "license": "ISC",
   "dependencies": {
     "better-sqlite3": "^13.2.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
     "fastify": "^5.12.10",
+    "reflect-metadata": "^0.2.2",
     "typeorm": "^1.1.4"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
     "typescript": "^7.0.2"
   }
 }

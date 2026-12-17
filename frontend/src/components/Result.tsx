@@ -1,14 +1,14 @@
 import type { CSSProperties } from 'react'
-import type { User, userResult } from '../../../backend/types.ts'
+import type { BotDto, PlayerDto } from '../../../backend/dto/game.dto.ts'
 
-const titles: Record<userResult, string> = {
+const titles: Record<PlayerDto['result'], string> = {
   win: 'Gagné',
   lose: 'Perdu',
   draw: 'Égalité',
   pending: ''
 }
 
-const explain = (player: User, bot: User): string => {
+const explain = (player: PlayerDto, bot: BotDto): string => {
   if(player.score > 21) {
     return 'Tu as dépassé 21.'
   }
@@ -22,8 +22,8 @@ const explain = (player: User, bot: User): string => {
 }
 
 type ResultProps = {
-  player: User
-  bot: User
+  player: PlayerDto
+  bot: BotDto
   delay: number
 }
 

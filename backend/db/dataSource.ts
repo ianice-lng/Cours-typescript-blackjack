@@ -7,5 +7,3 @@ export const dataSource = new DataSource({
   entities: [gameEntity],
   synchronize: true
 })
-
-export const gameRepository = dataSource.getRepository(gameEntity)

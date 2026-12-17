@@ -1,4 +1,4 @@
-import type { Card, game } from '../../backend/types.ts'
+import type { GameDto, HitResponseDto } from '../../backend/dto/game.dto.ts'
 
 const SERVER_DOWN = 'Le serveur ne répond pas. Lance le backend avec npm run dev dans le dossier backend.'
 
@@ -30,14 +30,14 @@ const request = async <T>(path: string, method: 'GET' | 'POST' = 'GET'): Promise
   return data as T
 }
 
-export const createGame = (): Promise<game> => {
-  return request<game>('/games', 'POST')
+export const createGame = (): Promise<GameDto> => {
+  return request<GameDto>('/games', 'POST')
 }
 
-export const hitCard = (gameId: number, userId: number): Promise<{ card: Card, game: game }> => {
-  return request(`/games/${gameId}/users/${userId}/hit`, 'POST')
+export const hitCard = (gameId: number, playerId: number): Promise<HitResponseDto> => {
+  return request(`/games/${gameId}/players/${playerId}/hit`, 'POST')
 }
 
-export const standGame = (gameId: number, userId: number): Promise<game> => {
-  return request<game>(`/games/${gameId}/users/${userId}/stand`, 'POST')
+export const standGame = (gameId: number, playerId: number): Promise<GameDto> => {
+  return request<GameDto>(`/games/${gameId}/players/${playerId}/stand`, 'POST')
 }

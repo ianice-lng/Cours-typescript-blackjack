@@ -1,16 +1,17 @@
-import { createCard, computeScore, httpError } from '../utils/index.ts'
+import { createCard, computeScore } from '../utils/index.ts'
 import { type Card, type game, type User } from '../types.ts'
+import { GameRuleError, NotFoundError } from '../errors.ts'
 
 const findUser = (game: game, userId: number): User => {
   if(game.state === 'finished') {
-    throw httpError(400, 'Game already finished')
+    throw new GameRuleError('Game already finished')
   }
   const user = game.Users.find((user) => user.id === userId)
   if(user === undefined) {
-    throw httpError(404, 'User not found')
+    throw new NotFoundError('Player not found')
   }
   if(user.state === 'finished') {
-    throw httpError(400, 'User already finished')
+    throw new GameRuleError('Player already finished')
   }
   return user
 }
@@ -38,7 +39,7 @@ export const standUserGame = (game: game, userId: number): void => {
   finishGameIfReady(game)
 }
 
-export const playBotGame = (game: game): void => {
+export const playBotGame = (game: Omit<game, 'id'>): void => {
 
   while(game.Bot.score < 17) {
     game.Bot.hand.push(createCard())
@@ -47,7 +48,7 @@ export const playBotGame = (game: game): void => {
   game.Bot.state = 'finished'
 }
 
-const computeResults = (game: game): void => {
+const computeResults = (game: Omit<game, 'id'>): void => {
 
   for (const user of game.Users) {
     if(user.score > 21) {
@@ -62,7 +63,7 @@ const computeResults = (game: game): void => {
   }
 }
 
-export const finishGameIfReady = (game: game): void => {
+export const finishGameIfReady = (game: Omit<game, 'id'>): void => {
 
   const allFinished = game.Users.every((user) => user.state === 'finished')
   if(!allFinished) {

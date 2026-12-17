@@ -1,8 +1,8 @@
-import type { User } from '../../../backend/types.ts'
+import type { PlayerDto } from '../../../backend/dto/game.dto.ts'
 import { PlayingCard } from './PlayingCard.tsx'
 
 type HandProps = {
-  user: User
+  user: Pick<PlayerDto, 'score' | 'hand'>
   label: string
   side: 'top' | 'bottom'
   delayFor: (index: number) => number

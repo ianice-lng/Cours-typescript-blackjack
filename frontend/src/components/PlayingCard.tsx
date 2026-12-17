@@ -1,14 +1,14 @@
 import type { CSSProperties } from 'react'
-import type { Card, ListCardsColor } from '../../../backend/types.ts'
+import type { CardDto } from '../../../backend/dto/game.dto.ts'
 
-const suitSymbols: Record<ListCardsColor, string> = {
+const suitSymbols: Record<CardDto['color'], string> = {
   Hearts: '♥',
   Diamonds: '♦',
   Clubs: '♣',
   Spades: '♠'
 }
 
-const suitNames: Record<ListCardsColor, string> = {
+const suitNames: Record<CardDto['color'], string> = {
   Hearts: 'cœur',
   Diamonds: 'carreau',
   Clubs: 'trèfle',
@@ -19,7 +19,7 @@ const rankLabels: Record<number, string> = { 1: 'A', 11: 'V', 12: 'D', 13: 'R' }
 const rankNames: Record<number, string> = { 1: 'As', 11: 'Valet', 12: 'Dame', 13: 'Roi' }
 
 type PlayingCardProps = {
-  card: Card
+  card: CardDto
   tilt: number
   delay: number
 }

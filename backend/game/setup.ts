@@ -1,15 +1,14 @@
 import { type game } from '../types.ts'
 import { createCard, computeScore } from '../utils/index.ts'
-import { gameRepository } from '../db/dataSource.ts'
 import { finishGameIfReady } from './play.ts'
 
-export const setupGame = async (): Promise<game> => {
+export const setupGame = (playerName: string): Omit<game, 'id'> => {
 
   const newGame: Omit<game, 'id'> = {
     state: 'inProgress',
     Users: [{
       id: 1,
-      name: 'Player 1',
+      name: playerName,
       score: 0,
       state: 'inProgress',
       result: 'pending',
@@ -38,12 +37,7 @@ export const setupGame = async (): Promise<game> => {
   newGame.Bot.hand.push(createCard())
   newGame.Bot.score = computeScore(newGame.Bot.hand)
 
-  const savedGame = await gameRepository.save(newGame)
-  finishGameIfReady(savedGame)
+  finishGameIfReady(newGame)
 
-  return gameRepository.save(savedGame)
-}
-
-export const getGame = async (gameId: number): Promise<game | null> => {
-  return gameRepository.findOneBy({ id: gameId })
+  return newGame
 }

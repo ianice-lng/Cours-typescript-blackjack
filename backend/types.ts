@@ -15,7 +15,7 @@ export interface game {
   Bot: User
 }
 
-export type User = {
+export interface User {
   id: number
   name: string
   score: number

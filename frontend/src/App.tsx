@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { game } from '../../backend/types.ts'
+import type { GameDto } from '../../backend/dto/game.dto.ts'
 import { createGame, hitCard, standGame } from './api.ts'
 import { Hand } from './components/Hand.tsx'
 import { Result } from './components/Result.tsx'
@@ -13,11 +13,11 @@ const playerDelay = (index: number): number => index < 2 ? index * PLAYER_STEP :
 const botDelay = (index: number): number => BOT_DELAY + Math.max(0, index - 1) * BOT_STEP
 
 const App = () => {
-  const [game, setGame] = useState<game | null>(null)
+  const [game, setGame] = useState<GameDto | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const run = async (action: () => Promise<game>) => {
+  const run = async (action: () => Promise<GameDto>) => {
     setBusy(true)
     setError(null)
     try {
@@ -46,8 +46,8 @@ const App = () => {
     )
   }
 
-  const player = game.Users[0]
-  const bot = game.Bot
+  const player = game.players[0]
+  const bot = game.bot
   if(player === undefined) {
     return <p className="error" role="alert">Cette partie n'a pas de joueur.</p>
   }

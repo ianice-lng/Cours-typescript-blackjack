@@ -1,6 +1,6 @@
 import fastify from 'fastify'
 import { dataSource } from './db/dataSource.ts'
-import { gameRoutes } from './game/routes.ts'
+import { gameController } from './controllers/game.controller.ts'
 
 const server = fastify({ logger: true })
 
@@ -8,7 +8,7 @@ server.get('/ping', async (request, reply): Promise<string> => {
   return 'pong\n'
 })
 
-server.register(gameRoutes)
+server.register(gameController)
 
 await dataSource.initialize()
 

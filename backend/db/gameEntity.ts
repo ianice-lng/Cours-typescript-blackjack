@@ -9,6 +9,14 @@ export const gameEntity = new EntitySchema<game>({
       primary: true,
       generated: true
     },
+    accountId: {
+      type: Number,
+      nullable: true
+    },
+    bet: {
+      type: Number,
+      default: 0
+    },
     state: {
       type: String
     },

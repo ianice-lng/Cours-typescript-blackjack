@@ -48,6 +48,9 @@ export class GamePresenter implements GameDto {
   id!: number
 
   @Expose()
+  bet!: number
+
+  @Expose()
   state!: gameState
 
   @Expose({ name: 'Users' })
@@ -78,7 +81,7 @@ const options = { excludeExtraneousValues: true }
  * @param game - Partie du domaine.
  * @returns La partie au format de l'API.
  */
-export const toGamePresenter =(game: game): GamePresenter => {
+export const toGamePresenter = (game: game): GamePresenter => {
   return plainToInstance(GamePresenter, game, options)
 }
 
@@ -89,6 +92,6 @@ export const toGamePresenter =(game: game): GamePresenter => {
  * @param game - Partie après le tirage.
  * @returns La réponse au format de l'API.
  */
-export const toHitResponsePresenter =(card: Card, game: game): HitResponsePresenter => {
+export const toHitResponsePresenter = (card: Card, game: game): HitResponsePresenter => {
   return plainToInstance(HitResponsePresenter, { card, game }, options)
 }

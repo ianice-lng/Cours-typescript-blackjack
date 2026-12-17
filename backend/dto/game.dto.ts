@@ -18,6 +18,7 @@ export type BotDto = Pick<PlayerDto, 'score' | 'hand' | 'state'>
 
 export type GameDto = {
   id: number
+  bet: number
   state: gameState
   players: PlayerDto[]
   bot: BotDto

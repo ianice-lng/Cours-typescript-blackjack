@@ -1,11 +1,10 @@
 import { Type } from 'class-transformer'
-import { IsInt, IsOptional, IsString, Length, Min } from 'class-validator'
+import { IsInt, Min } from 'class-validator'
 
 export class CreateGameDto {
-  @IsOptional()
-  @IsString()
-  @Length(1, 20)
-  playerName?: string
+  @IsInt()
+  @Min(1)
+  bet!: number
 }
 
 export class GameParamsDto {

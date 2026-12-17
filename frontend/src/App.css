@@ -43,6 +43,283 @@
   gap: 12px;
 }
 
+.account {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.account-info {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.account-name {
+  color: var(--text-muted);
+}
+
+.account-chips {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-variation-settings: 'opsz' 11;
+}
+
+.betting {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 28px;
+  text-align: center;
+}
+
+.auth-form {
+  display: grid;
+  gap: 14px;
+  width: min(320px, 100%);
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+}
+
+.field-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.input {
+  width: 100%;
+  padding: 0.65em 0.9em;
+  border: 2px solid rgba(247, 235, 230, 0.25);
+  border-radius: 12px;
+  background: rgba(20, 0, 6, 0.35);
+  color: var(--text);
+  font: inherit;
+}
+
+.input:focus-visible {
+  outline: 3px solid var(--chip);
+  outline-offset: 2px;
+}
+
+.input:disabled {
+  opacity: 0.55;
+}
+
+.bet-form {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+}
+
+.bet-spot {
+  --chip-size: 58px;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 12px;
+  width: 196px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px solid rgba(247, 235, 230, 0.4);
+  border-radius: 50%;
+  background: rgba(20, 0, 6, 0.2);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 120ms ease;
+}
+
+.bet-spot::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border: 1px solid rgba(247, 235, 230, 0.2);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.bet-spot:hover:not(:disabled) {
+  border-color: var(--text);
+}
+
+.bet-spot:disabled {
+  cursor: default;
+}
+
+.bet-spot:focus-visible {
+  outline: 3px solid var(--chip);
+  outline-offset: 14px;
+}
+
+.bet-total {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.9rem;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-variation-settings: 'opsz' 11;
+}
+
+.bet-total.empty {
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.35rem;
+  color: var(--text-muted);
+}
+
+.rack {
+  display: flex;
+  justify-content: center;
+  gap: clamp(10px, 3vw, 18px);
+  padding-top: 8px;
+}
+
+.bet-hint {
+  min-height: 1.5em;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.chip {
+  --face: var(--card);
+  --edge: var(--chip);
+  --ink: var(--chip-ink);
+  --side: color-mix(in srgb, var(--face) 55%, #000);
+  --rim: rgba(0, 0, 0, 0.22);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--chip-size, 64px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, var(--face) 66%, transparent 67%),
+    repeating-conic-gradient(from -7.5deg, var(--edge) 0deg 15deg, var(--face) 15deg 45deg);
+  box-shadow:
+    inset 0 0 0 1px var(--rim),
+    0 calc(var(--chip-size, 64px) * 0.05) 0 var(--side),
+    0 6px 12px rgba(30, 0, 8, 0.45);
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: calc(var(--chip-size, 64px) * 0.27);
+  font-variant-numeric: lining-nums;
+  font-variation-settings: 'opsz' 11;
+  line-height: 1;
+}
+
+.chip::before {
+  content: '';
+  position: absolute;
+  inset: 19%;
+  border: 1.5px solid var(--edge);
+  border-radius: 50%;
+  opacity: 0.75;
+}
+
+.chip-100,
+.chip-500 {
+  font-size: calc(var(--chip-size, 64px) * 0.22);
+}
+
+.chip-1 {
+  --face: var(--card);
+  --edge: var(--chip);
+  --ink: var(--chip-ink);
+}
+
+.chip-5 {
+  --face: var(--suit-red);
+  --edge: var(--card);
+  --ink: var(--card);
+}
+
+.chip-25 {
+  --face: var(--chip);
+  --edge: var(--card);
+  --ink: var(--chip-ink);
+}
+
+.chip-100 {
+  --face: var(--suit-black);
+  --edge: var(--card);
+  --ink: var(--card);
+  --side: #4a4446;
+  --rim: rgba(251, 247, 239, 0.3);
+}
+
+.chip-500 {
+  --face: var(--chip-gold);
+  --edge: var(--table-deep);
+  --ink: var(--table-deep);
+}
+
+button.chip {
+  cursor: pointer;
+  transition: transform 120ms ease, opacity 120ms ease;
+}
+
+button.chip:hover:not(:disabled) {
+  transform: translateY(-4px);
+}
+
+button.chip:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button.chip:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+button.chip:focus-visible {
+  outline: 3px solid var(--card);
+  outline-offset: 4px;
+}
+
+.pile {
+  --chip-step: calc(var(--chip-size, 64px) * 0.15);
+  position: relative;
+  width: var(--chip-size, 64px);
+  height: calc(var(--chip-size, 64px) + (var(--count) - 1) * var(--chip-step));
+}
+
+.pile .chip {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--i) * var(--chip-step));
+  animation: chip-drop 220ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@keyframes chip-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+}
+
+.stake {
+  --chip-size: 44px;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.stake-amount {
+  color: var(--text-muted);
+}
+
 .app.intro {
   grid-template-rows: none;
   align-content: center;
@@ -228,6 +505,21 @@
   color: var(--card);
 }
 
+.result-chips {
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-chips.win {
+  color: var(--chip);
+}
+
+.result-chips.lose {
+  color: var(--text-muted);
+}
+
 .result-detail {
   color: var(--text-muted);
   font-size: 1.05rem;
@@ -299,8 +591,16 @@
 
 @media (prefers-reduced-motion: reduce) {
   .card,
-  .result {
+  .result,
+  .pile .chip,
+  button.chip,
+  .bet-spot {
     animation: none;
     transition: none;
+  }
+
+  button.chip:hover:not(:disabled),
+  button.chip:active:not(:disabled) {
+    transform: none;
   }
 }

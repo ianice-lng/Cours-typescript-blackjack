@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { BotDto, PlayerDto } from '../../../backend/dto/game.dto.ts'
+import { formatChips } from '../format.ts'
 
 const titles: Record<PlayerDto['result'], string> = {
   win: 'Gagné',
@@ -21,18 +22,30 @@ const explain = (player: PlayerDto, bot: BotDto): string => {
   return `Tu as ${player.score}, le bot a ${bot.score}.`
 }
 
+const chipsChange = (result: PlayerDto['result'], bet: number): string => {
+  if(result === 'win') {
+    return `+${formatChips(bet)}`
+  }
+  if(result === 'lose') {
+    return `−${formatChips(bet)}`
+  }
+  return 'Mise rendue'
+}
+
 type ResultProps = {
   player: PlayerDto
   bot: BotDto
+  bet: number
   delay: number
 }
 
-export const Result = ({ player, bot, delay }: ResultProps) => {
+export const Result = ({ player, bot, bet, delay }: ResultProps) => {
   const style = { '--delay': `${delay}ms` } as CSSProperties
 
   return (
     <div className="result" style={style} role="status">
       <p className={`result-title ${player.result}`}>{titles[player.result]}</p>
+      <p className={`result-chips ${player.result}`}>{chipsChange(player.result, bet)}</p>
       <p className="result-detail">{explain(player, bot)}</p>
     </div>
   )

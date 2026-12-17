@@ -7,7 +7,7 @@ import { type Card } from '../types.ts'
  * @param hand - Cartes de la main.
  * @returns Le score de la main.
  */
-export const computeScore =(hand: Card[]): number => {
+export const computeScore = (hand: Card[]): number => {
   let score = 0
   let aces = 0
 

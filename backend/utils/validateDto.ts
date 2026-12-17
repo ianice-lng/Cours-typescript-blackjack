@@ -12,7 +12,7 @@ import { BadRequestError } from '../errors.ts'
  * @throws {@link BadRequestError} si `input` n'est pas un objet ou si la validation échoue.
  * Le message liste alors les contraintes non respectées.
  */
-export const validateDto =async <T extends object>(cls: ClassConstructor<T>, input: unknown): Promise<T> => {
+export const validateDto = async <T extends object>(cls: ClassConstructor<T>, input: unknown): Promise<T> => {
   if(typeof input !== 'object' || input === null || Array.isArray(input)) {
     throw new BadRequestError('Invalid request data')
   }

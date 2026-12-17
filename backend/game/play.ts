@@ -28,7 +28,7 @@ const findUser = (game: game, userId: number): User => {
  * @throws {@link GameRuleError} si la partie ou le tour du joueur est déjà terminé.
  * @throws {@link NotFoundError} si le joueur n'existe pas dans la partie.
  */
-export const playUserGame =(game: game, userId: number): Card => {
+export const playUserGame = (game: game, userId: number): Card => {
 
   const user = findUser(game, userId)
   const newCard = createCard()
@@ -54,7 +54,7 @@ export const playUserGame =(game: game, userId: number): Card => {
  * @throws {@link GameRuleError} si la partie ou le tour du joueur est déjà terminé.
  * @throws {@link NotFoundError} si le joueur n'existe pas dans la partie.
  */
-export const standUserGame =(game: game, userId: number): void => {
+export const standUserGame = (game: game, userId: number): void => {
 
   const user = findUser(game, userId)
   user.state = 'finished'
@@ -69,7 +69,7 @@ export const standUserGame =(game: game, userId: number): void => {
  *
  * @param game - Partie dont tous les joueurs ont fini leur tour.
  */
-export const playBotGame =(game: Omit<game, 'id'>): void => {
+export const playBotGame = (game: Omit<game, 'id'>): void => {
 
   while(game.Bot.score < 17) {
     game.Bot.hand.push(createCard())
@@ -102,7 +102,7 @@ const computeResults = (game: Omit<game, 'id'>): void => {
  *
  * @param game - Partie à vérifier.
  */
-export const finishGameIfReady =(game: Omit<game, 'id'>): void => {
+export const finishGameIfReady = (game: Omit<game, 'id'>): void => {
 
   const allFinished = game.Users.every((user) => user.state === 'finished')
   if(!allFinished) {

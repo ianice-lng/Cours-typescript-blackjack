@@ -10,6 +10,8 @@ export type gameState = 'inProgress' | 'finished'
 
 export interface game {
   id: number
+  accountId: number | null
+  bet: number
   state: gameState
   Users: User[]
   Bot: User
@@ -27,3 +29,18 @@ export interface User {
 export type userState = 'inProgress' | 'finished'
 
 export type userResult = 'pending' | 'win' | 'lose' | 'draw'
+
+export interface Account {
+  id: number
+  username: string
+  passwordHash: string
+  chips: number
+  createdAt: Date
+}
+
+export interface Session {
+  id: number
+  tokenHash: string
+  userId: number
+  expiresAt: Date
+}
